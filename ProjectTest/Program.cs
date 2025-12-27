@@ -1,8 +1,9 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using ProjectTest.Data;
+using ProjectTest.Dto;
 using ProjectTest.Repository;
 using ProjectTest.Service;
-using FluentValidation;
 using ProjectTest.Validators;
 
 
@@ -25,15 +26,22 @@ builder.Services.AddCors(options =>
     });
 });
 
-builder.Services.AddScoped<IOrderRepository, OrderRepository>();
-builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddDbContext<ProjectTestDbContext>(
     options => options.UseNpgsql(builder.Configuration.GetConnectionString("Connection1")));
 
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
+
 builder.Services.AddControllers();
+
 builder.Services.AddValidatorsFromAssemblyContaining<AddProductValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateProductValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<AddOrderValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateOrderValidator>();
+
 
 var app = builder.Build();
 

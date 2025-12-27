@@ -1,4 +1,5 @@
-﻿using ProjectTest.Dto;
+﻿using FluentValidation;
+using ProjectTest.Dto;
 using ProjectTest.Model;
 using ProjectTest.Repository;
 using System.Linq.Expressions;
@@ -8,15 +9,22 @@ namespace ProjectTest.Service
     public class OrderService : IOrderService
     {
         private readonly IOrderRepository _orderRepository;
+        private readonly IValidator<AddOrder> _addOrderValidator;
+        private readonly IValidator<UpdateOrder> _updateOrderValidator;
 
-        public OrderService( IOrderRepository orderRepository)
+
+
+        public OrderService( IOrderRepository orderRepository,IValidator<AddOrder> addOrderValidator, IValidator<UpdateOrder> updateOrderValidator)
         {
             _orderRepository = orderRepository;
+            _addOrderValidator = addOrderValidator;
+            _updateOrderValidator = updateOrderValidator;
         }
 
 
         public Order AddOrder(AddOrder addOrder)
         {
+            _addOrderValidator.ValidateAndThrow(addOrder);
             var newOrder = new Order
             {
                 Id = new Guid(),
@@ -68,6 +76,8 @@ namespace ProjectTest.Service
 
         public Order UpdateOrder(Guid id, UpdateOrder updateOrder)
         {
+            _updateOrderValidator.ValidateAndThrow(updateOrder);
+
             var order = GetOrder(id);
             order.OrderName = updateOrder.Name;
             order.OrderSurname = updateOrder.Surname;
