@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProjectTest.Data;
 using ProjectTest.Dto;
 using ProjectTest.Model;
+using ProjectTest.Service;
 using System.Data;
 
 namespace ProjectTest.Controllers
@@ -12,95 +13,50 @@ namespace ProjectTest.Controllers
     public class OrderController:ControllerBase
     {
 
-        private readonly ILogger<OrderController> _OrderLogger;
-        private readonly ProjectTestDbContext _projectTestDb;
+        private readonly ILogger<OrderController> _orderLogger;
+        private readonly IOrderService _orderService;
         
 
-        public OrderController(ILogger<OrderController> orderLogger, ProjectTestDbContext projectDb)
+        public OrderController(ILogger<OrderController> orderLogger, IOrderService orderService)
         {
-            _OrderLogger = orderLogger;
-            _projectTestDb = projectDb;
+            _orderLogger = orderLogger;
+            _orderService = orderService;
             
         }
 
         [HttpGet(Name = "GetOrders")]
         public IEnumerable<Order> GetAllOrders()
         {
-            return _projectTestDb.Order.ToList();
+            return _orderService.GetAllOrders();
 
         }
 
         [HttpGet("{id}")]
         public Order? GetOrder(Guid id)
         {
-            var order = FindOrder(id);
-            return order;
+            return _orderService.GetOrder(id);
         }
 
         [HttpPut("{id}")]
 
         public Order UpdateOrder(Guid id, UpdateOrder updateOrder)
         {
-            var order = FindOrder(id);
-            order.OrderName = updateOrder.Name;
-            order.OrderSurname = updateOrder.Surname;
-            order.OrderAdress = updateOrder.Adress;
-
-            _projectTestDb.SaveChanges();
-            return order;
+            return _orderService.UpdateOrder(id,updateOrder);
         }
 
         [HttpPost(Name = "CreateOrder")]
         public Order CreateOrder(AddOrder addOrder)
         {
-
-            var newOrder = new Order {
-                Id = Guid.NewGuid(),
-                OrderName = addOrder.OrderName,
-                OrderSurname = addOrder.OrderSurname,
-                OrderAdress = addOrder.OrderAdress,
-                OrderLines = new List<OrderLine>()
-            };
-
-
-            foreach(var line in addOrder.OrderLines)
-            {
-                newOrder.OrderLines.Add(
-                    new OrderLine
-                    {
-                        Id = Guid.NewGuid(),
-                        ProductId = line.ProductId,
-                        Quantity = line.Quantity
-
-                    });
-
-                }
-            
-
-            _projectTestDb.Order.Add(newOrder);
-
-            _projectTestDb.SaveChanges();
-            
-            return newOrder; 
+            return _orderService.AddOrder(addOrder);
         }
 
         [HttpDelete("id")]
         public IActionResult DeleteOrder(Guid id)
         {
-            var order = FindOrder(id);
-
-            _projectTestDb.Order.Remove(order);
-
-            _projectTestDb.SaveChanges();
+            _orderService.DeleteOrder(id);
             return Ok();
-        }
 
-        private Order? FindOrder(Guid id)
-        {
-            var order = _projectTestDb.Order.FirstOrDefault(o=> o.Id == id);
-            return order;
         }
-
-    }
+      }
 
 }
