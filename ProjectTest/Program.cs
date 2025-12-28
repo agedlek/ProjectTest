@@ -2,9 +2,11 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using ProjectTest.Data;
 using ProjectTest.Dto;
+using ProjectTest.Model;
 using ProjectTest.Repository;
 using ProjectTest.Service;
 using ProjectTest.Validators;
+using AutoMapper;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +44,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<UpdateProductValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<AddOrderValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdateOrderValidator>();
 
+builder.Services.AddAutoMapper(typeof(ProductProfile));
 
 var app = builder.Build();
 

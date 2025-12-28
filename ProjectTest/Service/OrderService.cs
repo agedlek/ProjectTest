@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using Mapster;
 using ProjectTest.Dto;
 using ProjectTest.Model;
 using ProjectTest.Repository;
@@ -24,29 +25,13 @@ namespace ProjectTest.Service
 
         public Order AddOrder(AddOrder addOrder)
         {
+
             _addOrderValidator.ValidateAndThrow(addOrder);
-            var newOrder = new Order
-            {
-                Id = new Guid(),
-                OrderName = addOrder.OrderName,
-                OrderSurname = addOrder.OrderSurname,
-                OrderAdress = addOrder.OrderAdress,
-                OrderLines = new List<OrderLine>()
-            };
 
-            foreach (var line in addOrder.OrderLines)
-            {
-                newOrder.OrderLines.Add(
-                    new OrderLine
-                    {
-                        Id = Guid.NewGuid(),
-                        ProductId = line.ProductId,
-                        Quantity = line.Quantity
-
-                    }
-
-                    );                
-            }
+            var newOrder = addOrder.Adapt<Order>();
+            newOrder.Id = Guid.NewGuid();
+            newOrder.OrderLines.ForEach(line => {line.Id = Guid.NewGuid();} );
+           
             _orderRepository.Add( newOrder );
             return newOrder;
          }
@@ -79,9 +64,7 @@ namespace ProjectTest.Service
             _updateOrderValidator.ValidateAndThrow(updateOrder);
 
             var order = GetOrder(id);
-            order.OrderName = updateOrder.Name;
-            order.OrderSurname = updateOrder.Surname;
-            order.OrderAdress = updateOrder.Adress;
+            order.Adapt(order);
 
             _orderRepository.Update( order );
             return order;
