@@ -2,10 +2,10 @@
 {
     public class UpdateOrder
     {
-        public string  Name { get; set; }
-        public string Surname { get; set; }
+        public string  OrderName { get; set; }
+        public string OrderSurname { get; set; }
 
-        public string Adress { get; set; }
+        public string OrderAdress { get; set; }
      
     }
 }

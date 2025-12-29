@@ -1,5 +1,13 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using ProjectTest.Data;
+using ProjectTest.Dto;
+using ProjectTest.Model;
+using ProjectTest.Repository;
+using ProjectTest.Service;
+using ProjectTest.Validators;
+using AutoMapper;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,8 +28,23 @@ builder.Services.AddCors(options =>
     });
 });
 
+
 builder.Services.AddDbContext<ProjectTestDbContext>(
     options => options.UseNpgsql(builder.Configuration.GetConnectionString("Connection1")));
+
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
+
+builder.Services.AddControllers();
+
+builder.Services.AddValidatorsFromAssemblyContaining<AddProductValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateProductValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<AddOrderValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateOrderValidator>();
+
+builder.Services.AddAutoMapper(typeof(ProductProfile));
 
 var app = builder.Build();
 
