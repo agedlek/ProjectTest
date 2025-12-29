@@ -5,10 +5,10 @@ namespace ProjectTest.Service
 {
     public interface IOrderService
     {
-        IEnumerable<Order> GetAllOrders();
-        Order GetOrder(Guid id);
-        Order UpdateOrder(Guid id, UpdateOrder updateOrder);
-        Order AddOrder(AddOrder addOrder);
+        IEnumerable<OrderDto> GetAllOrders();
+        OrderDto GetOrder(Guid id);
+        OrderDto UpdateOrder(Guid id, UpdateOrder updateOrder);
+        OrderDto AddOrder(AddOrder addOrder);
         void DeleteOrder(Guid id);
     }
 }

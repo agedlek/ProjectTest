@@ -23,7 +23,7 @@ namespace ProjectTest.Service
         }
 
 
-        public Order AddOrder(AddOrder addOrder)
+        public OrderDto AddOrder(AddOrder addOrder)
         {
 
             _addOrderValidator.ValidateAndThrow(addOrder);
@@ -33,22 +33,10 @@ namespace ProjectTest.Service
             newOrder.OrderLines.ForEach(line => {line.Id = Guid.NewGuid();} );
            
             _orderRepository.Add( newOrder );
-            return newOrder;
+            return newOrder.Adapt<OrderDto>();
          }
 
         public void DeleteOrder(Guid id)
-        {
-            var order = GetOrder(id);
-
-            _orderRepository.Delete( order );
-        }
-
-        public IEnumerable<Order> GetAllOrders()
-        {
-            return _orderRepository.GetAll().ToList();
-        }
-
-        public Order GetOrder(Guid id)
         {
             var order = _orderRepository.GetById(id);
 
@@ -56,18 +44,41 @@ namespace ProjectTest.Service
             {
                 throw new Exception("Order not found");
             }
-            return order;
+
+            _orderRepository.Delete( order );
         }
 
-        public Order UpdateOrder(Guid id, UpdateOrder updateOrder)
+        public IEnumerable<OrderDto> GetAllOrders()
+        {
+            var orders = _orderRepository.GetAll();
+            return orders.Adapt<List<OrderDto>>();
+        }
+
+        public OrderDto GetOrder(Guid id)
+        {
+            var order = _orderRepository.GetById(id);
+
+            if (order == null)
+            {
+                throw new Exception("Order not found");
+            }
+            return order.Adapt<OrderDto>();
+        }
+
+        public OrderDto UpdateOrder(Guid id, UpdateOrder updateOrder)
         {
             _updateOrderValidator.ValidateAndThrow(updateOrder);
 
-            var order = GetOrder(id);
-            order.Adapt(order);
+            var order = _orderRepository.GetById(id);
 
-            _orderRepository.Update( order );
-            return order;
+            if (order == null)
+            {
+                throw new Exception("Order not found");
+            }
+            updateOrder.Adapt(order);
+
+            _orderRepository.Update(order);
+            return order.Adapt<OrderDto>();
         }
     }
 }
