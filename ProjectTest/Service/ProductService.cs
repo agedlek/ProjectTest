@@ -20,7 +20,7 @@ namespace ProjectTest.Service
             _addProductValidator = addProductValidator;
             _updateProductValidator = updateProductValidator;
         }
-        public Product AddProduct(AddProduct addproduct)
+        public ProductDto AddProduct(AddProduct addproduct)
         {
             _addProductValidator.ValidateAndThrow(addproduct);
             var product = _mapper.Map<Product>(addproduct);
@@ -28,17 +28,11 @@ namespace ProjectTest.Service
 
             _productRepository.Add(product);
         
-            return product;
+            return _mapper.Map<ProductDto>(product);
+
         }
 
         public void DeleteProduct(Guid id)
-        {
-            var product = GetProduct(id);
-
-            _productRepository.Delete(product);
-        }
-
-        public Product GetProduct(Guid id)
         {
             var product = _productRepository.GetById(id);
 
@@ -46,25 +40,43 @@ namespace ProjectTest.Service
             {
                 throw new Exception("Product not found");
             }
-            return product;
+
+            _productRepository.Delete(product);
         }
 
-
-        public IEnumerable<Product> GetProducts()
+        public ProductDto GetProduct(Guid id)
         {
-            return _productRepository.GetAll();
+            var product = _productRepository.GetById(id);
+
+            if (product == null)
+            {
+                throw new Exception("Product not found");
+            }
+          return _mapper.Map<ProductDto>(product);
         }
 
-        public Product UpdateProduct(Guid id, UpdateProduct updateProduct)
+
+        public IEnumerable<ProductDto> GetProducts()
+        {
+           var products =  _productRepository.GetAll();
+           return _mapper.Map<List<ProductDto>>(products);
+        }
+
+        public ProductDto UpdateProduct(Guid id, UpdateProduct updateProduct)
         {
             _updateProductValidator.ValidateAndThrow(updateProduct);
-            var product = GetProduct(id);
+            var product = _productRepository.GetById(id);
+
+            if (product == null)
+            {
+                throw new Exception("Product not found");
+            }
 
             _mapper.Map(updateProduct, product);
 
             _productRepository.Update(product);
 
-            return product;
+            return _mapper.Map<ProductDto>(product);
 
         }
     }

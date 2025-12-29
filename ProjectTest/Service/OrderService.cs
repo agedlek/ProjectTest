@@ -28,11 +28,22 @@ namespace ProjectTest.Service
 
             _addOrderValidator.ValidateAndThrow(addOrder);
 
-            var newOrder = addOrder.Adapt<Order>();
-            newOrder.Id = Guid.NewGuid();
-            newOrder.OrderLines.ForEach(line => {line.Id = Guid.NewGuid();} );
-           
-            _orderRepository.Add( newOrder );
+            var newOrder = new Order
+            {
+                Id = Guid.NewGuid(),
+                OrderName = addOrder.OrderName,
+                OrderSurname = addOrder.OrderSurname,
+                OrderAdress = addOrder.OrderAdress, 
+                OrderLines = addOrder.OrderLines.Select(line => new OrderLine
+                {
+                    Id = Guid.NewGuid(),
+                    ProductId = line.ProductId,
+                    Quantity = line.Quantity
+                    
+                }).ToList()
+            };
+
+            _orderRepository.Add(newOrder);
             return newOrder.Adapt<OrderDto>();
          }
 

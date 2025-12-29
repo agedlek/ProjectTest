@@ -22,19 +22,19 @@ namespace ProjectTest.Controllers
         }
 
         [HttpGet(Name = "GetProducts")]
-        public IEnumerable<Product> GetProducts()
+        public IEnumerable<ProductDto> GetProducts()
         {
             return _productService.GetProducts();
         }
 
         [HttpGet("{id}")]
-        public Product? GetProduct(Guid id)
+        public ProductDto? GetProduct(Guid id)
         {
             return _productService.GetProduct(id);
         }
 
         [HttpPost(Name = "CreateProduct")]
-        public Product AddProduct(AddProduct addproduct)
+        public ProductDto AddProduct(AddProduct addproduct)
         {
             return _productService.AddProduct(addproduct);
         }
@@ -52,7 +52,7 @@ namespace ProjectTest.Controllers
 
         [HttpPut("id")]
 
-        public Product? UpdateProduct(Guid id, UpdateProduct updateProduct)
+        public ProductDto? UpdateProduct(Guid id, UpdateProduct updateProduct)
         {
            return _productService.UpdateProduct(id, updateProduct);
         }

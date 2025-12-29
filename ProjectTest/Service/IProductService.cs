@@ -5,10 +5,10 @@ namespace ProjectTest.Service
 {
     public interface IProductService
     {
-        IEnumerable<Product> GetProducts();
-        Product GetProduct (Guid Id);
-        Product AddProduct(AddProduct addproduct);
-        Product UpdateProduct(Guid id, UpdateProduct updateProduct);
+        IEnumerable<oductDto> GetProducts();
+        ProductDto GetProduct (Guid Id);
+        ProductDto AddProduct(AddProduct addproduct);
+        ProductDto UpdateProduct(Guid id, UpdateProduct updateProduct);
         void DeleteProduct(Guid id);
 
     }

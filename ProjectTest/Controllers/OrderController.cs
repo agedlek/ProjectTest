@@ -25,27 +25,27 @@ namespace ProjectTest.Controllers
         }
 
         [HttpGet(Name = "GetOrders")]
-        public IEnumerable<Order> GetAllOrders()
+        public IEnumerable<OrderDto> GetAllOrders()
         {
             return _orderService.GetAllOrders();
 
         }
 
         [HttpGet("{id}")]
-        public Order? GetOrder(Guid id)
+        public OrderDto GetOrder(Guid id)
         {
             return _orderService.GetOrder(id);
         }
 
         [HttpPut("{id}")]
 
-        public Order UpdateOrder(Guid id, UpdateOrder updateOrder)
+        public OrderDto UpdateOrder(Guid id, UpdateOrder updateOrder)
         {
             return _orderService.UpdateOrder(id,updateOrder);
         }
 
         [HttpPost(Name = "CreateOrder")]
-        public Order CreateOrder(AddOrder addOrder)
+        public OrderDto CreateOrder(AddOrder addOrder)
         {
             return _orderService.AddOrder(addOrder);
         }
