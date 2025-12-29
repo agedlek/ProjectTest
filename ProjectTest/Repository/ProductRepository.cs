@@ -38,6 +38,7 @@ namespace ProjectTest.Repository
         public void Update(Product product)
         {
             _projectTestDb.Product.Update(product);
+            _projectTestDb.SaveChanges();
         }
     }
 

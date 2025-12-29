@@ -8,7 +8,8 @@ namespace ProjectTest.Model
         public ProductProfile()
         {
             CreateMap<AddProduct, Product>();
-            CreateMap<UpdateProduct, Product>();    
+            CreateMap<UpdateProduct, Product>();
+            CreateMap<Product, ProductDto>();
         }
     }
 }

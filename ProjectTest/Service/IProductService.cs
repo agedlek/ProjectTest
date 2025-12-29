@@ -5,7 +5,7 @@ namespace ProjectTest.Service
 {
     public interface IProductService
     {
-        IEnumerable<oductDto> GetProducts();
+        IEnumerable<ProductDto> GetProducts();
         ProductDto GetProduct (Guid Id);
         ProductDto AddProduct(AddProduct addproduct);
         ProductDto UpdateProduct(Guid id, UpdateProduct updateProduct);
